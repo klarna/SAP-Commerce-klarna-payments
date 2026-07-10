@@ -27,9 +27,10 @@ import java.net.URI;
 
 import javax.annotation.Resource;
 
-import org.apache.commons.lang.BooleanUtils;
-import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.commons.lang3.BooleanUtils;
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -68,7 +69,7 @@ import com.klarna.payment.util.LogHelper;
 
 public class DefaultKPOrderFacade implements KPOrderFacade
 {
-	protected static final Logger LOG = Logger.getLogger(DefaultKPOrderFacade.class);
+	protected static final Logger LOG = LoggerFactory.getLogger(DefaultKPOrderFacade.class);
 	private static final String ENDMODE_TEST = "TEST";
 	private static final String EVENT = "_waitKlarnaFraudRiskEvent";
 	private static final String ALLOWED_ORDER_STATUS = "orderstatus_suspension_allowed";
@@ -545,12 +546,16 @@ public class DefaultKPOrderFacade implements KPOrderFacade
 				final String sharedSecret = credentialData.getApiPassword();
 				final URI endpoint = getKlarnaEnpoint(klarnConfigData, credentialData);
 
-				final String shoporplatform = Config.getParameter("shoporplatform") != null ? Config.getParameter("shoporplatform")
+				final String shoporplatform = Config.getParameter("klarna.shoporplatform") != null
+						? Config.getParameter("klarna.shoporplatform")
 						: "Hybris_SAPCom";
-				final String platformversion = Config.getParameter("platformversion") != null ? Config.getParameter("platformversion")
+				final String platformversion = Config.getParameter("klarna.platformversion") != null
+						? Config.getParameter("klarna.platformversion")
 						: "1905";
-				final String modulename = Config.getParameter("modulename") != null ? Config.getParameter("modulename") : "KP";
-				final String moduleversion = Config.getParameter("moduleversion") != null ? Config.getParameter("moduleversion")
+				final String modulename = Config.getParameter("klarna.modulename") != null ? Config.getParameter("klarna.modulename")
+						: "KP";
+				final String moduleversion = Config.getParameter("klarna.moduleversion") != null
+						? Config.getParameter("klarna.moduleversion")
 						: "6.0";
 				//final String sdkVesrion = Config.getParameter("sdkversion") != null ? Config.getParameter("sdkversion") : "4.0.1";
 
