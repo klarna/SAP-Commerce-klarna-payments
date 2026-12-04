@@ -20,8 +20,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import jakarta.annotation.Resource;
-
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 
@@ -31,7 +29,6 @@ import com.klarna.data.KlarnaKECConfigData;
 import com.klarna.data.KlarnaKOSMConfigData;
 import com.klarna.data.KlarnaKPConfigData;
 import com.klarna.data.KlarnaSIWKConfigData;
-import com.klarna.integration.dto.KlarnaIntegrationMetaDataDTO;
 import com.klarna.model.KlarnaConfigModel;
 import com.klarna.model.KlarnaCredentialModel;
 import com.klarna.model.KlarnaKECConfigModel;
@@ -42,6 +39,8 @@ import com.klarna.model.KlarnaSIWKConfigModel;
 import com.klarna.osm.model.KlarnaKOSMConfigModel;
 import com.klarna.payment.constants.KlarnapaymentConstants;
 import com.klarna.payment.util.KlarnaServicesUtil;
+
+import jakarta.annotation.Resource;
 
 
 /**
@@ -118,9 +117,8 @@ public class KlarnaConfigPopulator implements Populator<KlarnaConfigModel, Klarn
 
 			target.setProducts(klarnaServicesUtil.convertRequestDtoToString(klarnaProducts));
 
-			final KlarnaIntegrationMetaDataDTO metadata = klarnaServicesUtil.getKlarnaMetaData();
-			target.setIntegrator(klarnaServicesUtil.convertRequestDtoToString(metadata.getIntegrator()));
-			target.setOriginators(klarnaServicesUtil.convertRequestDtoToString(metadata.getOriginators()));
+			target.setIntegrator(klarnaServicesUtil.getKlarnaWebIntegrator());
+			target.setOriginators(klarnaServicesUtil.getKlarnaWebOriginators());
 		}
 		else
 		{

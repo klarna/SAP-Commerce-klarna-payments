@@ -52,9 +52,12 @@ public final class KlarnapaymentConstants extends GeneratedKlarnapaymentConstant
 	public static final String KLARNA_INTEGRATOR_NAME_KEY = "klarna.integrator.name";
 	public static final String KLARNA_INTEGRATOR_MODULE_NAME_KEY = "klarna.integrator.module.name";
 	public static final String KLARNA_INTEGRATOR_MODULE_VERSION_KEY = "klarna.integrator.module.version";
-	public static final String KLARNA_ORIGINATOR_NAME_KEY = "klarna.originator.name";
-	public static final String KLARNA_ORIGINATOR_MODULE_NAME_KEY = "klarna.originator.module.name";
-	public static final String KLARNA_ORIGINATOR_MODULE_VERSION_KEY = "klarna.originator.module.version";
+	public static final String KLARNA_ORIGINATOR_SAP_NAME_KEY = "klarna.originator.sap.name";
+	public static final String KLARNA_ORIGINATOR_SAP_MODULE_NAME_KEY = "klarna.originator.sap.module.name";
+	public static final String KLARNA_ORIGINATOR_SAP_MODULE_VERSION_KEY = "klarna.originator.sap.module.version";
+	public static final String KLARNA_ORIGINATOR_JAVA_NAME_KEY = "klarna.originator.java.name";
+	public static final String KLARNA_ORIGINATOR_JAVA_MODULE_NAME_KEY = "klarna.originator.java.module.name";
+	public static final String KLARNA_ORIGINATOR_JAVA_MODULE_VERSION_KEY = "klarna.originator.java.module.version";
 
 	public static final String KLARNA_NETWORK_DATA = "klarna_network_data";
 	public static final String KLARNA_NETWORK_SESSION_TOKEN = "klarna_network_session_token";

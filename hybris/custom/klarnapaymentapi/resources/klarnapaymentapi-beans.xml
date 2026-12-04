@@ -1924,6 +1924,23 @@
 	</bean>
 	
 	
+	<bean class="com.klarna.integration.dto.KlarnaWebClientSystemDTO" >
+		<import	type="com.fasterxml.jackson.annotation.JsonIgnoreProperties" />
+		<import type="com.fasterxml.jackson.annotation.JsonProperty" />
+		<property name="name" type="String">
+			<annotations>@JsonProperty("name")</annotations>
+		</property>
+		<property name="sessionReference" type="String">
+			<annotations>@JsonProperty("sessionReference")</annotations>
+		</property>	
+		<property name="moduleName" type="String">
+			<annotations>@JsonProperty("moduleName")</annotations>
+		</property>
+		<property name="moduleVersion" type="String">
+			<annotations>@JsonProperty("moduleVersion")</annotations>
+		</property>
+	</bean>
+	
 	<bean class="com.klarna.integration.dto.KlarnaClientSystemDTO" >
 		<import	type="com.fasterxml.jackson.annotation.JsonIgnoreProperties" />
 		<import type="com.fasterxml.jackson.annotation.JsonProperty" />

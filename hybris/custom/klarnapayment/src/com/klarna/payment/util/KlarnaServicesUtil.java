@@ -1,5 +1,7 @@
 package com.klarna.payment.util;
 
+import static java.lang.System.getProperty;
+
 import de.hybris.platform.acceleratorservices.urlresolver.SiteBaseUrlResolutionService;
 import de.hybris.platform.basecommerce.model.site.BaseSiteModel;
 import de.hybris.platform.commercefacades.product.data.ImageData;
@@ -15,9 +17,10 @@ import de.hybris.platform.util.Config;
 import de.hybris.platform.util.TaxValue;
 
 import java.net.URI;
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
+import java.util.List;
 
 import javax.annotation.Resource;
 
@@ -29,6 +32,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.klarna.integration.dto.KlarnaClientSystemDTO;
 import com.klarna.integration.dto.KlarnaIntegrationMetaDataDTO;
+import com.klarna.integration.dto.KlarnaWebClientSystemDTO;
 import com.klarna.payment.constants.KlarnapaymentConstants;
 import com.klarna.payment.facades.KlarnaConfigFacade;
 
@@ -67,13 +71,52 @@ public final class KlarnaServicesUtil
 		integrator.setModuleVersion(Config.getParameter(KlarnapaymentConstants.KLARNA_INTEGRATOR_MODULE_VERSION_KEY));
 		metaData.setIntegrator(integrator);
 
-		final KlarnaClientSystemDTO originator = new KlarnaClientSystemDTO();
-		originator.setName(Config.getParameter(KlarnapaymentConstants.KLARNA_ORIGINATOR_NAME_KEY));
-		originator.setModuleName(Config.getParameter(KlarnapaymentConstants.KLARNA_ORIGINATOR_MODULE_NAME_KEY));
-		originator.setModuleVersion(Config.getParameter(KlarnapaymentConstants.KLARNA_ORIGINATOR_MODULE_VERSION_KEY));
-		metaData.setOriginators(Arrays.asList(originator));
+		final List<KlarnaClientSystemDTO> originators = new ArrayList<>();
+
+		final KlarnaClientSystemDTO originatorSAP = new KlarnaClientSystemDTO();
+		originatorSAP.setName(Config.getParameter(KlarnapaymentConstants.KLARNA_ORIGINATOR_SAP_NAME_KEY));
+		originatorSAP.setModuleName(Config.getParameter(KlarnapaymentConstants.KLARNA_ORIGINATOR_SAP_MODULE_NAME_KEY));
+		originatorSAP.setModuleVersion(getSAPModuleVersion());
+		originators.add(originatorSAP);
+
+		final KlarnaClientSystemDTO originatorJava = new KlarnaClientSystemDTO();
+		originatorJava.setName(Config.getParameter(KlarnapaymentConstants.KLARNA_ORIGINATOR_JAVA_NAME_KEY));
+		originatorJava.setModuleName(getJavaModuleName());
+		originatorJava.setModuleVersion(getJavaModuleVersion());
+		originators.add(originatorJava);
+
+		metaData.setOriginators(originators);
 
 		return metaData;
+	}
+
+	public String getKlarnaWebIntegrator()
+	{
+		final KlarnaWebClientSystemDTO integrator = new KlarnaWebClientSystemDTO();
+		integrator.setName(Config.getParameter(KlarnapaymentConstants.KLARNA_INTEGRATOR_NAME_KEY));
+		integrator.setModuleName(Config.getParameter(KlarnapaymentConstants.KLARNA_INTEGRATOR_MODULE_NAME_KEY));
+		integrator.setModuleVersion(Config.getParameter(KlarnapaymentConstants.KLARNA_INTEGRATOR_MODULE_VERSION_KEY));
+		return convertRequestDtoToString(integrator);
+	}
+
+	public String getKlarnaWebOriginators()
+	{
+		final List<KlarnaWebClientSystemDTO> originators = new ArrayList<>();
+
+		final KlarnaWebClientSystemDTO originatorSAP = new KlarnaWebClientSystemDTO();
+		originatorSAP.setName(Config.getParameter(KlarnapaymentConstants.KLARNA_ORIGINATOR_SAP_NAME_KEY));
+		originatorSAP.setModuleName(Config.getParameter(KlarnapaymentConstants.KLARNA_ORIGINATOR_SAP_MODULE_NAME_KEY));
+		originatorSAP.setModuleVersion(getSAPModuleVersion());
+		originators.add(originatorSAP);
+
+		final KlarnaWebClientSystemDTO originatorJava = new KlarnaWebClientSystemDTO();
+		originatorJava.setName(Config.getParameter(KlarnapaymentConstants.KLARNA_ORIGINATOR_JAVA_NAME_KEY));
+		originatorJava.setModuleName(getJavaModuleName());
+		originatorJava.setModuleVersion(getJavaModuleVersion());
+		originators.add(originatorJava);
+
+		return convertRequestDtoToString(originators);
+
 	}
 
 	public String getProductImageURL(final ProductModel product)
@@ -264,6 +307,50 @@ public final class KlarnaServicesUtil
 			LOG.error("Error getting absolute path for url " + url + " ", e);
 		}
 		return null;
+	}
+
+
+	protected String getSAPModuleVersion()
+	{
+		final String sapCommerceBuildVersion = Config.getParameter("build.version");
+		if (StringUtils.isNotBlank(sapCommerceBuildVersion))
+		{
+			return StringUtils.upperCase(sapCommerceBuildVersion);
+		}
+		else
+		{
+			LogHelper.debugLog(LOG,
+					"SAP Commerce build version is not available. Hence reading the property value configured in the Plugin.");
+			return Config.getParameter(KlarnapaymentConstants.KLARNA_ORIGINATOR_SAP_MODULE_VERSION_KEY);
+		}
+	}
+
+	protected String getJavaModuleVersion()
+	{
+		final String javaVersion = getProperty("java.version");
+		if (StringUtils.isNotBlank(javaVersion))
+		{
+			return StringUtils.upperCase(javaVersion);
+		}
+		else
+		{
+			LogHelper.debugLog(LOG, "Java version is not available. Hence reading the property value configured in the Plugin.");
+			return Config.getParameter(KlarnapaymentConstants.KLARNA_ORIGINATOR_JAVA_MODULE_VERSION_KEY);
+		}
+	}
+
+	protected String getJavaModuleName()
+	{
+		final String javaName = getProperty("java.vendor");
+		if (StringUtils.isNotBlank(javaName))
+		{
+			return StringUtils.upperCase(StringUtils.replace(javaName, " ", "_"));
+		}
+		else
+		{
+			LogHelper.debugLog(LOG, "Java vendor name is not available. Hence reading the property value configured in the Plugin.");
+			return Config.getParameter(KlarnapaymentConstants.KLARNA_ORIGINATOR_JAVA_MODULE_NAME_KEY);
+		}
 	}
 
 }
